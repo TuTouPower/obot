@@ -1,0 +1,15 @@
+# obot 分层许可说明（Layered Licensing）
+
+Copyright (c) 2026 TuTouPower (https://github.com/TuTouPower/obot)
+
+本仓库各组成部分分别适用以下许可协议；使用、复制、修改或分发任意部分前，须遵守对应目录所适用的协议条款：
+
+1. **桌面 Agent Skill 与发现脚本（`assets/user_skill/obot/`）**
+   - 适用 **MIT License**，全文见 [`LICENSE-MIT`](LICENSE-MIT)。
+
+2. **Android 客户端源码、构建配置与工具脚本（`src/app/`、`src/*.gradle.kts`、`scripts/` 等其余源码）**
+   - 适用 **PolyForm Shield License 1.0.0**，全文见 [`LICENSE-POLYFORM-SHIELD`](LICENSE-POLYFORM-SHIELD)。
+   - Required Notice: Copyright 2026 TuTouPower (https://github.com/TuTouPower/obot)
+
+3. **预编译 ESP32-S3 固件二进制产物（随 Release 与 `fetch_firmware_assets.py` 分发的 `.bin` 镜像）**
+   - 适用专有二进制许可条款，全文见 [`LICENSE-FIRMWARE-BINARY`](LICENSE-FIRMWARE-BINARY)。

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">欧宝</string>
+    <string name="accessibility_service_label">欧宝</string>
+    <string name="accessibility_service_description">仅在执行任务时按需读取屏幕画面，绝不申请无障碍手势点击权限。</string>
+    <string name="agent_settings">设置</string>
+    <string name="chat_input_hint">发消息交代任务…</string>
+    <string name="chat_reply_hint">直接输入你的回答…</string>
+    <string name="send_action">发送</string>
+    <string name="hard_stop_action">停止</string>
+</resources>

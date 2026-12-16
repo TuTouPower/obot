@@ -1,0 +1,37 @@
+<resources>
+    <style name="Theme.Obot" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryDark">@color/brand_primary_dark</item>
+        <item name="colorSurface">@color/app_surface</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@color/app_header</item>
+        <item name="android:navigationBarColor">@color/app_input_bar</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Obot.BottomSheet" parent="Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorSurface">@color/app_sheet</item>
+        <item name="bottomSheetStyle">@style/Widget.Obot.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Obot.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/app_sheet</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Obot.SheetTop</item>
+    </style>
+
+    <style name="ShapeAppearance.Obot.SheetTop" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Theme.Obot.Transient" parent="Theme.Obot">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

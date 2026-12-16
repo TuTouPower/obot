@@ -1,0 +1,77 @@
+<resources>
+    <color name="brand_primary">#07C160</color>
+    <color name="brand_primary_dark">#059669</color>
+    <color name="brand_emerald">#10B981</color>
+    <color name="brand_surface">#111113</color>
+
+    <color name="app_bg">#0B1116</color>
+    <color name="app_header">#0D2233</color>
+    <color name="text_on_header">#FFFFFF</color>
+    <color name="text_on_header_secondary">#AFC6D6</color>
+    <color name="header_badge_ready_bg">#2E10B981</color>
+    <color name="header_badge_ready_fg">#3ED598</color>
+    <color name="header_badge_warn_bg">#2BF59E0B</color>
+    <color name="header_badge_warn_fg">#FBBF24</color>
+    <color name="header_badge_offline_bg">#2BEF4444</color>
+    <color name="header_badge_offline_fg">#F87171</color>
+    <color name="header_badge_idle_bg">#26FFFFFF</color>
+    <color name="header_badge_idle_fg">#C3D4E2</color>
+    <color name="app_surface">#1C1C1E</color>
+    <color name="app_surface_active">#2C2C2E</color>
+    <color name="app_sheet">#242426</color>
+    <color name="app_divider">#14FFFFFF</color>
+    <color name="app_input_bar">#0D2233</color>
+    <color name="app_input_field">#262629</color>
+
+    <color name="text_primary">#F2F2F7</color>
+    <color name="text_secondary">#A1A1AA</color>
+    <color name="text_muted">#8E8E93</color>
+
+    <color name="user_bubble">#065F46</color>
+    <color name="user_bubble_text">#F8FAFC</color>
+    <color name="bot_bubble">#1C1C1E</color>
+    <color name="avatar_bot_bg">#07C160</color>
+    <color name="avatar_user_bg">#3B82F6</color>
+    <color name="compare_bg">#252528</color>
+
+    <color name="alert_bg">#2C2112</color>
+    <color name="alert_border">#4DF59E0B</color>
+    <color name="alert_text">#FCD34D</color>
+    <color name="amber_accent">#F59E0B</color>
+    <color name="ota_upgrade_blue">#2563EB</color>
+    <color name="amber_button_text">#111827</color>
+    <color name="danger_accent">#EF4444</color>
+    <color name="self_app_accent">#8B5CF6</color>
+    <color name="cyan_accent">#22D3EE</color>
+
+    <color name="esp_online_bg">#2410B981</color>
+    <color name="esp_online_fg">#34D399</color>
+    <color name="esp_offline_bg">#24EF4444</color>
+    <color name="esp_offline_fg">#F87171</color>
+    <color name="standby_idle_bg">#27272A</color>
+    <color name="standby_idle_fg">#D4D4D8</color>
+    <color name="standby_mac_bg">#2406B6D4</color>
+    <color name="standby_mac_fg">#22D3EE</color>
+
+    <color name="seg_track">#252528</color>
+    <color name="seg_thumb">#36363A</color>
+    <color name="switch_off">#3A3A3C</color>
+
+    <color name="toast_bg">#F2242428</color>
+    <color name="toast_text">#F8FAFC</color>
+
+    <color name="capsule_bg">#F212141A</color>
+    <color name="capsule_border">#29FFFFFF</color>
+    <color name="capsule_text">#F8FAFC</color>
+    <color name="capsule_sub_btn_bg">#29FFFFFF</color>
+
+    <color name="status_ready_fg">#4ADE80</color>
+    <color name="status_ready_bg">#1A22C55E</color>
+    <color name="status_warn_fg">#FCD34D</color>
+    <color name="status_warn_bg">#26F59E0B</color>
+    <color name="status_error_fg">#FCA5A5</color>
+    <color name="status_error_bg">#26EF4444</color>
+    <color name="card_highlight_stroke">#10B981</color>
+    <color name="card_border">#1FFFFFFF</color>
+    <color name="card_surface">#1C1C1E</color>
+</resources>

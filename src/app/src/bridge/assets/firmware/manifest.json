@@ -1,0 +1,9 @@
+{
+  "chip": "esp32-s3",
+  "chipId": 9,
+  "fileName": "firmware.bin",
+  "schema": 1,
+  "sha256": "45648b28024b328618006d862cd00d94477b4608c37e5269319b10ddab0dcf9c",
+  "sizeBytes": 787776,
+  "version": "0.5.0"
+}

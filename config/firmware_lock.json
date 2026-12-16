@@ -1,0 +1,46 @@
+{
+  "chip": "esp32-s3",
+  "chipId": 9,
+  "manifest": {
+    "fileName": "manifest.json",
+    "objectKey": "obot/firmware/v0.5.1/manifest.json",
+    "sha256": "bb1ac0bcb4d3dff360c1726aa7cfd865de8b7ba29914471ec12c4df0660959be",
+    "sizeBytes": 668
+  },
+  "merged": {
+    "generic_4m": {
+      "boardProfile": "generic_4m",
+      "fileName": "obot-firmware-generic_4m-v0.5.1-merged.bin",
+      "objectKey": "obot/firmware/v0.5.1/obot-firmware-generic_4m-v0.5.1-merged.bin",
+      "sha256": "69130ca51bf7f4912ea2b5b986b71e47cc5a084788e00c86e4722e2bb5bfa790",
+      "sizeBytes": 4194304,
+      "version": "0.5.1"
+    }
+  },
+  "profiles": {
+    "generic_4m": {
+      "boardProfile": "generic_4m",
+      "chip": "esp32-s3",
+      "chipId": 9,
+      "fileName": "firmware_generic_4m.bin",
+      "maxBytes": 2031616,
+      "objectKey": "obot/firmware/v0.5.1/firmware_generic_4m.bin",
+      "sha256": "dcc488854414969a667cfeb75979f9c18569ba83c7d437a29f5964bff2f82aca",
+      "sizeBytes": 789680,
+      "version": "0.5.1"
+    },
+    "voice_16m": {
+      "boardProfile": "voice_16m",
+      "chip": "esp32-s3",
+      "chipId": 9,
+      "fileName": "firmware_voice_16m.bin",
+      "maxBytes": 3145728,
+      "objectKey": "obot/firmware/v0.5.1/firmware_voice_16m.bin",
+      "sha256": "54a11540891873274b9441f062503d42edc0d8012d91cd8fada6d176b956fc70",
+      "sizeBytes": 1246256,
+      "version": "0.5.1"
+    }
+  },
+  "schema": 2,
+  "version": "0.5.1"
+}
