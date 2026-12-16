@@ -11,7 +11,7 @@ plugins {
  * t0198：单变体拍平——无 flavor 维度，资产与 JNI 放在 `src/main/assets|jniLibs`。
  * 标准任务为 `:app:assembleDebug` / `:app:packageRelease` / `:app:testDebugUnitTest` / `lintDebug`。
  */
-val obotVersionName = "0.3.3"
+val obotVersionName = "0.3.4"
 val appProjectDir = projectDir.absolutePath
 
 android {
@@ -23,7 +23,7 @@ android {
         minSdk = 30
         targetSdk = 35
         resourceConfigurations += listOf("zh", "zh-rCN", "en")
-        versionCode = 6
+        versionCode = 7
         versionName = obotVersionName
         ndk {
             abiFilters += "arm64-v8a"

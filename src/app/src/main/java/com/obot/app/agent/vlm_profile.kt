@@ -62,7 +62,7 @@ internal data class VlmProfile(
 
 /** 统一的请求头契约：规范应用标识 + 对同一会话稳定的会话号。 */
 internal object VlmRequestHeaders {
-    const val USER_AGENT = "ObotAgent/0.3.3 (Android; Obot-Multimodal-Agent)"
+    const val USER_AGENT = "ObotAgent/0.3.4 (Android; Obot-Multimodal-Agent)"
     const val SESSION_HEADER = "x-opencode-session"
 
     fun newSessionId(): String = java.util.UUID.randomUUID().toString()
