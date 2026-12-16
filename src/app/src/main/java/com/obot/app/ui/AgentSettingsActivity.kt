@@ -72,6 +72,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.Call
 import java.util.concurrent.atomic.AtomicReference
@@ -2148,6 +2150,7 @@ class AgentSettingsActivity : AppCompatActivity() {
         }
         // 最近一次成功落盘的模式：连续快速切换时回滚目标以此为准，不被在途保存的中间值污染。
         var lastSavedMode = currentConfig.voiceSourceMode
+        val voiceSourceSaveMutex = Mutex()
         voiceSourceListener = android.widget.RadioGroup.OnCheckedChangeListener { _, checkedId ->
             val mode = when (checkedId) {
                 R.id.rbVoiceSourcePeripheral -> com.obot.app.agent.VoiceSourceMode.PERIPHERAL
@@ -2165,23 +2168,25 @@ class AgentSettingsActivity : AppCompatActivity() {
             currentConfig = currentConfig.copy(voiceSourceMode = mode)
             val configToSave = currentConfig
             lifecycleScope.launch {
-                val ok = runCatching { withContext(Dispatchers.IO) { store.saveConfig(configToSave) } }.isSuccess
-                if (ok) {
-                    lastSavedMode = mode
-                    if (currentConfig.voiceSourceMode == mode) {
-                        findViewById<TextView>(R.id.tvConfigStatus).text = "收音源策略已保存：${voiceSourceLabel(mode)}"
-                        StandaloneAgentHost.syncVoiceSourceMode(mode)
+                voiceSourceSaveMutex.withLock {
+                    val ok = runCatching { withContext(Dispatchers.IO) { store.saveConfig(configToSave) } }.isSuccess
+                    if (ok) {
+                        lastSavedMode = mode
+                        if (currentConfig.voiceSourceMode == mode) {
+                            findViewById<TextView>(R.id.tvConfigStatus).text = "收音源策略已保存：${voiceSourceLabel(mode)}"
+                            StandaloneAgentHost.syncVoiceSourceMode(mode)
+                        }
+                    } else if (currentConfig.voiceSourceMode == mode) {
+                        // 保存失败且用户未再次切换：回滚内存值与单选渲染到最后已保存模式。
+                        // 用户已切到更新的选择时不回滚覆盖，由最新一次保存结果收口。
+                        currentConfig = currentConfig.copy(voiceSourceMode = lastSavedMode)
+                        rollbackTo(lastSavedMode)
+                        // 固件侧可能仍停在更早模式（在途成功那次未下发）：回滚后按下发回滚模式对齐。
+                        StandaloneAgentHost.syncVoiceSourceMode(lastSavedMode)
+                        findViewById<TextView>(R.id.tvConfigStatus).text = "保存收音源策略失败，已恢复原设置，请重试"
                     }
-                } else if (currentConfig.voiceSourceMode == mode) {
-                    // 保存失败且用户未再次切换：回滚内存值与单选渲染到最后已保存模式。
-                    // 用户已切到更新的选择时不回滚覆盖，由最新一次保存结果收口。
-                    currentConfig = currentConfig.copy(voiceSourceMode = lastSavedMode)
-                    rollbackTo(lastSavedMode)
-                    // 固件侧可能仍停在更早模式（在途成功那次未下发）：回滚后按下发回滚模式对齐。
-                    StandaloneAgentHost.syncVoiceSourceMode(lastSavedMode)
-                    findViewById<TextView>(R.id.tvConfigStatus).text = "保存收音源策略失败，已恢复原设置，请重试"
+                    renderGroupedSummary()
                 }
-                renderGroupedSummary()
             }
         }
         group.setOnCheckedChangeListener(voiceSourceListener)

@@ -41,6 +41,7 @@ internal class OpenApiHttpServer(
     private val lock = Any()
     private var serverSocket: ServerSocket? = null
     private var executor: ExecutorService? = null
+    private var acceptThread: Thread? = null
 
     /** 在途连接登记：stop() 时逐个关闭以打断阻塞读并触发上传残留清理（t0156 f0002）。 */
     private val activeSockets: MutableSet<Socket> = java.util.Collections.synchronizedSet(mutableSetOf())
@@ -71,7 +72,9 @@ internal class OpenApiHttpServer(
                 executor = pool
                 boundPort = socket.localPort
                 running.set(true)
-                Thread({ acceptLoop(socket, pool) }, "obot-open-api-accept").apply { isDaemon = true }.start()
+                val thread = Thread({ acceptLoop(socket, pool) }, "obot-open-api-accept").apply { isDaemon = true }
+                acceptThread = thread
+                thread.start()
                 true
             } catch (_: IOException) {
                 closeSocket()
@@ -84,8 +87,11 @@ internal class OpenApiHttpServer(
     }
 
     fun stop() {
+        val threadToJoin: Thread?
         synchronized(lock) {
             running.set(false)
+            threadToJoin = acceptThread
+            acceptThread = null
             closeSocket()
             closeActiveSockets()
             executor?.shutdownNow()
@@ -93,6 +99,11 @@ internal class OpenApiHttpServer(
             // 关池后二次快照：关池间隙内已被 accept 并登记的连接一并关闭并清登记（t0156 f0009）。
             closeActiveSockets(clear = true)
             boundPort = 0
+        }
+        // 等待 acceptLoop 退出 NioSocketImpl.accept() 并完成底层 fd 关闭，
+        // 避免 Linux 下 stop() 返回瞬时内核 listen fd 尚未关闭。
+        if (threadToJoin != null && threadToJoin !== Thread.currentThread()) {
+            runCatching { threadToJoin.join(2_000) }
         }
     }
 
@@ -177,6 +188,7 @@ internal class OpenApiHttpServer(
         // 先在锁内清 boundPort 再置 running=false：观察到未监听时端口计数必然已归零，两个字段原子一致。
         synchronized(lock) {
             if (serverSocket === socket) {
+                acceptThread = null
                 closeSocket()
                 executor?.shutdown()
                 executor = null

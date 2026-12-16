@@ -1429,6 +1429,13 @@ class OpenApiServerTest {
             go.countDown()
             assertTrue("应有一个原子操作进入执行", started.await(5, TimeUnit.SECONDS))
             assertEquals(409, request(port, "POST", "/v1/actions/long_press", """{"x":1,"y":1}""").first)
+            // 先确认另一个并发请求也已命中服务器并被 409 拒绝，再放行持有执行槽的请求，
+            // 避免慢速调度下第二条线程尚未进栈前门闩已被提前释放。
+            val loserDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+            while (futures.none { it.isDone } && System.nanoTime() < loserDeadline) {
+                Thread.sleep(5)
+            }
+            assertTrue("第二个并发原子请求应在放行前即被 409 拒绝", futures.any { it.isDone })
             release.countDown()
             val statuses = futures.map { it.get(5, TimeUnit.SECONDS).first }.sorted()
             assertEquals(listOf(200, 409), statuses)

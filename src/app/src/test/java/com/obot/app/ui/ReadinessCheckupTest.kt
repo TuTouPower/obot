@@ -1258,8 +1258,8 @@ class ReadinessCheckupTest {
             armBlocking.set(true)
             activity.findViewById<View>(R.id.rbVoiceSourcePhone).performClick()
             assertTrue("首个保存须进入阻塞写入", entered.await(3, java.util.concurrent.TimeUnit.SECONDS))
-            activity.findViewById<View>(R.id.rbVoiceSourcePeripheral).performClick()
             failSubsequent.set(true)
+            activity.findViewById<View>(R.id.rbVoiceSourcePeripheral).performClick()
             release.countDown()
 
             val deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(5)
